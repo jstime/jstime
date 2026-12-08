@@ -393,7 +393,7 @@ pub(crate) fn format_exception(
                     // so we'll use it as-is if it contains the error message,
                     // otherwise append it
                     if stack.starts_with(&exception_string) || stack.contains(&exception_string) {
-                        output = String::new();
+                        output.clear();
                         let (file_opt, line_opt) = {
                             let isolate: &v8::Isolate = tc;
                             (

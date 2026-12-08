@@ -58,13 +58,13 @@ fn refresh_cache_includes_repl_lexical_bindings() {
     repl_autocomplete::refresh_cache(&mut runtime, &cache, &repl_bindings);
 
     let cache_guard = cache.read().unwrap();
-    assert!(cache_guard.globals.contains(&"myObj".to_string()));
-    assert!(cache_guard.globals.contains(&"myValue".to_string()));
-    assert!(cache_guard.globals.contains(&"MyClass".to_string()));
+    assert!(cache_guard.globals.iter().any(|i| i == "myObj"));
+    assert!(cache_guard.globals.iter().any(|i| i == "myValue"));
+    assert!(cache_guard.globals.iter().any(|i| i == "MyClass"));
 
     let props = cache_guard.properties.get("myObj").unwrap();
-    assert!(props.contains(&"foo".to_string()));
-    assert!(props.contains(&"bar".to_string()));
+    assert!(props.iter().any(|i| i == "foo"));
+    assert!(props.iter().any(|i| i == "bar"));
 }
 
 #[test]
