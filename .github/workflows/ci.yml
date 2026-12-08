@@ -31,6 +31,7 @@ jobs:
           toolchain: ${{ matrix.rust }}
           components: rustfmt,clippy
           rustflags: ""
+          build-warnings: ""
 
       - name: fmt
         run: cargo fmt --all -- --check

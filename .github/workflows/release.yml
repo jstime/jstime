@@ -46,6 +46,7 @@ jobs:
       with:
         toolchain: stable
         rustflags: ""
+        build-warnings: ""
     - name: Build
       run: cargo build --release --locked
     - name: archive release
@@ -98,6 +99,7 @@ jobs:
         with:
           toolchain: stable
           rustflags: ""
+          build-warnings: ""
       - name: publish jstime_core
         run: cargo publish
         working-directory: core
