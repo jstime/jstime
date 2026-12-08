@@ -79,6 +79,13 @@ When adding or extending a built-in API:
 REPL autocomplete is now largely dynamic via `cli/repl_autocomplete.rs`.
 Do not assume new built-ins require manual updates to `cli/main.rs`; verify whether the change actually needs explicit completion handling.
 
+## Pull request and merge policy
+
+- Never merge a pull request before its CI checks have completed successfully.
+- Wait for checks with `gh pr merge <num> --squash --delete-branch --wait`, or poll `gh pr checks <num>` until all checks report success.
+- Never use merge-bypass flags (`--admin`, `--auto` shortcuts that skip checks); if required checks fail, fix them or ask for help.
+- Before merging, confirm the branch is up to date with the base branch (rebase if the lockfile or other files drifted).
+
 ## Testing guidance
 
 - Prefer targeted test runs before broader suites.
