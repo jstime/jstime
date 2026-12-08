@@ -761,7 +761,7 @@ dependencies = [
 
 [[package]]
 name = "jstime"
-version = "0.69.0"
+version = "0.70.0"
 dependencies = [
  "assert_cmd",
  "dirs",
@@ -774,7 +774,7 @@ dependencies = [
 
 [[package]]
 name = "jstime_core"
-version = "0.69.0"
+version = "0.70.0"
 dependencies = [
  "ada-url",
  "align-data",
