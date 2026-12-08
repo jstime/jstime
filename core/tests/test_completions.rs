@@ -15,39 +15,39 @@ mod completions {
         let globals = jstime.get_global_names();
 
         // Should include jstime built-in APIs
-        assert!(globals.contains(&"console".to_string()));
-        assert!(globals.contains(&"setTimeout".to_string()));
-        assert!(globals.contains(&"setInterval".to_string()));
-        assert!(globals.contains(&"clearTimeout".to_string()));
-        assert!(globals.contains(&"clearInterval".to_string()));
-        assert!(globals.contains(&"fetch".to_string()));
-        assert!(globals.contains(&"URL".to_string()));
-        assert!(globals.contains(&"URLSearchParams".to_string()));
-        assert!(globals.contains(&"crypto".to_string()));
-        assert!(globals.contains(&"performance".to_string()));
-        assert!(globals.contains(&"process".to_string()));
-        assert!(globals.contains(&"atob".to_string()));
-        assert!(globals.contains(&"btoa".to_string()));
-        assert!(globals.contains(&"TextEncoder".to_string()));
-        assert!(globals.contains(&"TextDecoder".to_string()));
-        assert!(globals.contains(&"Event".to_string()));
-        assert!(globals.contains(&"EventTarget".to_string()));
-        assert!(globals.contains(&"structuredClone".to_string()));
-        assert!(globals.contains(&"queueMicrotask".to_string()));
+        assert!(globals.iter().any(|i| i == "console"));
+        assert!(globals.iter().any(|i| i == "setTimeout"));
+        assert!(globals.iter().any(|i| i == "setInterval"));
+        assert!(globals.iter().any(|i| i == "clearTimeout"));
+        assert!(globals.iter().any(|i| i == "clearInterval"));
+        assert!(globals.iter().any(|i| i == "fetch"));
+        assert!(globals.iter().any(|i| i == "URL"));
+        assert!(globals.iter().any(|i| i == "URLSearchParams"));
+        assert!(globals.iter().any(|i| i == "crypto"));
+        assert!(globals.iter().any(|i| i == "performance"));
+        assert!(globals.iter().any(|i| i == "process"));
+        assert!(globals.iter().any(|i| i == "atob"));
+        assert!(globals.iter().any(|i| i == "btoa"));
+        assert!(globals.iter().any(|i| i == "TextEncoder"));
+        assert!(globals.iter().any(|i| i == "TextDecoder"));
+        assert!(globals.iter().any(|i| i == "Event"));
+        assert!(globals.iter().any(|i| i == "EventTarget"));
+        assert!(globals.iter().any(|i| i == "structuredClone"));
+        assert!(globals.iter().any(|i| i == "queueMicrotask"));
 
         // Should include standard JS built-ins
-        assert!(globals.contains(&"Math".to_string()));
-        assert!(globals.contains(&"Array".to_string()));
-        assert!(globals.contains(&"Object".to_string()));
-        assert!(globals.contains(&"String".to_string()));
-        assert!(globals.contains(&"Number".to_string()));
-        assert!(globals.contains(&"Boolean".to_string()));
-        assert!(globals.contains(&"Date".to_string()));
-        assert!(globals.contains(&"JSON".to_string()));
-        assert!(globals.contains(&"Promise".to_string()));
-        assert!(globals.contains(&"RegExp".to_string()));
-        assert!(globals.contains(&"Error".to_string()));
-        assert!(globals.contains(&"WebAssembly".to_string()));
+        assert!(globals.iter().any(|i| i == "Math"));
+        assert!(globals.iter().any(|i| i == "Array"));
+        assert!(globals.iter().any(|i| i == "Object"));
+        assert!(globals.iter().any(|i| i == "String"));
+        assert!(globals.iter().any(|i| i == "Number"));
+        assert!(globals.iter().any(|i| i == "Boolean"));
+        assert!(globals.iter().any(|i| i == "Date"));
+        assert!(globals.iter().any(|i| i == "JSON"));
+        assert!(globals.iter().any(|i| i == "Promise"));
+        assert!(globals.iter().any(|i| i == "RegExp"));
+        assert!(globals.iter().any(|i| i == "Error"));
+        assert!(globals.iter().any(|i| i == "WebAssembly"));
     }
 
     #[test]
@@ -62,7 +62,7 @@ mod completions {
             .unwrap();
 
         let globals = jstime.get_global_names();
-        assert!(globals.contains(&"myCustomGlobal".to_string()));
+        assert!(globals.iter().any(|i| i == "myCustomGlobal"));
     }
 
     #[test]
@@ -73,11 +73,11 @@ mod completions {
 
         let props = jstime.get_property_names("console");
 
-        assert!(props.contains(&"log".to_string()));
-        assert!(props.contains(&"error".to_string()));
-        assert!(props.contains(&"warn".to_string()));
-        assert!(props.contains(&"info".to_string()));
-        assert!(props.contains(&"debug".to_string()));
+        assert!(props.iter().any(|i| i == "log"));
+        assert!(props.iter().any(|i| i == "error"));
+        assert!(props.iter().any(|i| i == "warn"));
+        assert!(props.iter().any(|i| i == "info"));
+        assert!(props.iter().any(|i| i == "debug"));
     }
 
     #[test]
@@ -89,15 +89,15 @@ mod completions {
         let props = jstime.get_property_names("Math");
 
         // Static properties
-        assert!(props.contains(&"PI".to_string()));
-        assert!(props.contains(&"E".to_string()));
+        assert!(props.iter().any(|i| i == "PI"));
+        assert!(props.iter().any(|i| i == "E"));
         // Methods
-        assert!(props.contains(&"sin".to_string()));
-        assert!(props.contains(&"cos".to_string()));
-        assert!(props.contains(&"abs".to_string()));
-        assert!(props.contains(&"max".to_string()));
-        assert!(props.contains(&"min".to_string()));
-        assert!(props.contains(&"random".to_string()));
+        assert!(props.iter().any(|i| i == "sin"));
+        assert!(props.iter().any(|i| i == "cos"));
+        assert!(props.iter().any(|i| i == "abs"));
+        assert!(props.iter().any(|i| i == "max"));
+        assert!(props.iter().any(|i| i == "min"));
+        assert!(props.iter().any(|i| i == "random"));
     }
 
     #[test]
@@ -108,13 +108,13 @@ mod completions {
 
         let props = jstime.get_property_names("process");
 
-        assert!(props.contains(&"env".to_string()));
-        assert!(props.contains(&"argv".to_string()));
-        assert!(props.contains(&"cwd".to_string()));
-        assert!(props.contains(&"exit".to_string()));
-        assert!(props.contains(&"stdout".to_string()));
-        assert!(props.contains(&"stderr".to_string()));
-        assert!(props.contains(&"stdin".to_string()));
+        assert!(props.iter().any(|i| i == "env"));
+        assert!(props.iter().any(|i| i == "argv"));
+        assert!(props.iter().any(|i| i == "cwd"));
+        assert!(props.iter().any(|i| i == "exit"));
+        assert!(props.iter().any(|i| i == "stdout"));
+        assert!(props.iter().any(|i| i == "stderr"));
+        assert!(props.iter().any(|i| i == "stdin"));
     }
 
     #[test]
@@ -125,9 +125,9 @@ mod completions {
 
         let props = jstime.get_property_names("crypto");
 
-        assert!(props.contains(&"getRandomValues".to_string()));
-        assert!(props.contains(&"randomUUID".to_string()));
-        assert!(props.contains(&"subtle".to_string()));
+        assert!(props.iter().any(|i| i == "getRandomValues"));
+        assert!(props.iter().any(|i| i == "randomUUID"));
+        assert!(props.iter().any(|i| i == "subtle"));
     }
 
     #[test]
@@ -172,9 +172,9 @@ mod completions {
             .unwrap();
 
         let props = jstime.get_property_names("myObj");
-        assert!(props.contains(&"foo".to_string()));
-        assert!(props.contains(&"bar".to_string()));
-        assert!(props.contains(&"baz".to_string()));
+        assert!(props.iter().any(|i| i == "foo"));
+        assert!(props.iter().any(|i| i == "bar"));
+        assert!(props.iter().any(|i| i == "baz"));
     }
 
     #[test]
@@ -188,8 +188,8 @@ mod completions {
             .unwrap();
 
         let props = jstime.get_property_names("lexicalObj");
-        assert!(props.contains(&"foo".to_string()));
-        assert!(props.contains(&"bar".to_string()));
+        assert!(props.iter().any(|i| i == "foo"));
+        assert!(props.iter().any(|i| i == "bar"));
     }
 
     #[test]
@@ -201,7 +201,7 @@ mod completions {
         // crypto.subtle is a nested object
         let props = jstime.get_property_names("crypto.subtle");
 
-        assert!(props.contains(&"digest".to_string()));
+        assert!(props.iter().any(|i| i == "digest"));
     }
 
     #[test]
