@@ -1073,7 +1073,10 @@ fn utimes(scope: &mut v8::PinScope, args: v8::FunctionCallbackArguments, _retval
     let atime = UNIX_EPOCH + Duration::from_millis(atime_ms as u64);
     let mtime = UNIX_EPOCH + Duration::from_millis(mtime_ms as u64);
 
-    match filetime::set_file_times(&path_str, atime.into(), mtime.into()) {
+    let times = std::fs::FileTimes::new()
+        .set_accessed(atime)
+        .set_modified(mtime);
+    match std::fs::set_times(&path_str, times) {
         Ok(_) => {}
         Err(e) => {
             crate::error::throw_error(scope, &format!("Failed to set file times: {}", e));
