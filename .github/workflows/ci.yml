@@ -32,6 +32,7 @@ jobs:
           components: rustfmt,clippy
           rustflags: ""
           build-warnings: ""
+          cache: false
 
       - name: fmt
         run: cargo fmt --all -- --check
