@@ -68,7 +68,7 @@ impl EventLoop {
         if pending_borrow.is_empty() {
             return;
         }
-        let pending: SmallVec<[PendingTimer; 8]> = pending_borrow.drain(..).collect();
+        let pending: SmallVec<PendingTimer, 8> = pending_borrow.drain(..).collect();
         drop(pending_borrow);
 
         for pending_timer in pending {
@@ -117,7 +117,7 @@ impl EventLoop {
         if to_clear_borrow.is_empty() {
             return;
         }
-        let to_clear: SmallVec<[TimerId; 8]> = to_clear_borrow.drain(..).collect();
+        let to_clear: SmallVec<TimerId, 8> = to_clear_borrow.drain(..).collect();
         drop(to_clear_borrow);
 
         for id in to_clear {
@@ -156,12 +156,12 @@ impl EventLoop {
     /// Process timers that are ready to fire
     /// Returns the callbacks that should be executed
     #[inline]
-    fn collect_ready_timers(&mut self) -> SmallVec<[(TimerId, v8::Global<v8::Function>, bool); 8]> {
+    fn collect_ready_timers(&mut self) -> SmallVec<(TimerId, v8::Global<v8::Function>, bool), 8> {
         let now = Instant::now();
         let mut ready_callbacks = SmallVec::new();
 
         // Collect all timers that should fire
-        let ready_times: SmallVec<[Instant; 8]> = self
+        let ready_times: SmallVec<Instant, 8> = self
             .timer_queue
             .keys()
             .copied()
@@ -204,7 +204,7 @@ impl EventLoop {
         }
 
         // Collect socket IDs to poll (we'll re-validate each one before use)
-        let socket_ids: SmallVec<[u64; 8]> = sockets_borrow.keys().copied().collect();
+        let socket_ids: SmallVec<u64, 8> = sockets_borrow.keys().copied().collect();
         drop(sockets_borrow);
 
         // Reuse buffer across all sockets (64KB max UDP packet size)
@@ -289,7 +289,7 @@ impl EventLoop {
         if fetches_borrow.is_empty() {
             return;
         }
-        let fetches: SmallVec<[crate::isolate_state::FetchRequest; 4]> =
+        let fetches: SmallVec<crate::isolate_state::FetchRequest, 4> =
             fetches_borrow.drain(..).collect();
         drop(fetches_borrow);
 
